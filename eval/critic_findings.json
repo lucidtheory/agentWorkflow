@@ -1,0 +1,99 @@
+{
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "element": "ConfirmDialog.tsx, line 31: dismiss() function",
+      "rule": "ARIA modal focus management (W3C APG): focus must move to least-destructive control on open",
+      "issue": "Modal opens with focus on the first focusable element (Cancel button, via Modal.tsx line 51 default). However, there is no explicit initialFocusRef passed to Modal, so focus behaviour depends entirely on DOM order. If Button children are reordered in the flex container, focus trap may activate on Delete instead. The pattern requires guaranteed focus on Cancel to prevent accidental destructive action.",
+      "recommendation": "Pass an explicit ref to the Cancel button and provide it as initialFocusRef prop to Modal: `<Button ref={cancelRef} ... /> ... <Modal initialFocusRef={cancelRef} .../>`. Verify in test that focus is on Cancel button after open."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "element": "ConfirmDialog.tsx, line 55–62: error alert div",
+      "rule": "Live region announcements must be perceivable before focus moves",
+      "issue": "The error alert has role='alert' and appears at line 55–62 when failed=true. However, the alert is rendered *after* the description paragraph (id=descId) but *before* the buttons. Screen reader users navigating by Tab will not receive immediate announcement of the alert on its appearance; they must navigate to it. APG pattern requires alert content to be announced without focus movement.",
+      "recommendation": "Alert is correctly marked with role='alert', which should trigger an announcement on insertion. Verify in axe-core scan that the alert region is perceivable. If screen reader testing shows the announcement is delayed, consider rendering the alert higher in the DOM (after the description) or using aria-live='assertive' in addition."
+    },
+    {
+      "id": "F3",
+      "severity": "major",
+      "element": "ConfirmDialog.tsx, line 48–53: busy status message",
+      "rule": "Live region semantics must not collide with existing aria-describedby",
+      "issue": "While confirming (busy=true), a new <p role='status'> element is inserted with the text 'Deleting collection…'. This status region is correctly marked with role='status' (implicit aria-live='polite'). However, the Modal still declares aria-describedby=descId, which points only to the original description. The busy status is *not* included in aria-describedby, so a screen reader announcing the full dialog description will not include the in-progress state on subsequent focus visits.",
+      "recommendation": "Consider whether aria-describedby should be updated to include the status element's id when busy is true, or accept that the status is announced passively via role='status' alone. If the latter, document this design decision in test expectations. Verify with screen reader testing that the user hears 'Deleting collection…' without needing to navigate."
+    },
+    {
+      "id": "F4",
+      "severity": "major",
+      "element": "ConfirmDialog.tsx, line 48–53: busy status message; Modal.tsx, line 46–50: Escape listener",
+      "rule": "Keyboard contract: Escape must not close the dialog while async work is in flight",
+      "issue": "Modal.tsx line 48 checks dismissable before closing on Escape. ConfirmDialog.tsx line 56 passes dismissable={!busy} to Modal (line 44). This correctly prevents Escape from closing during deletion. However, there is no visual or programmatic indication to keyboard users that Escape is now inert. Users may press Escape repeatedly, wondering if they are trapped, with no feedback.",
+      "recommendation": "Add an aria-label or tooltip to the dialog or buttons indicating 'Press Escape to close' (idle/error) and removing the hint while busy. Alternatively, in test, verify that pressing Escape has no effect and document the expected user perception."
+    },
+    {
+      "id": "F5",
+      "severity": "major",
+      "element": "ConfirmDialog.tsx, line 72–76: button container div",
+      "rule": "Button focus order must prevent accidental activation of dangerous action",
+      "issue": "The two buttons are in a flex container with order determined by DOM (Cancel, then Delete). Modal.tsx FOCUSABLE selector (line 10) will find them in this order. When Tab cycles forward from Cancel, it goes to Delete. When Tab cycles backward from Delete, it goes to Cancel. This is correct. However, there is no visual focus indicator specified in the Button component source. If Button does not render a visible focus ring, keyboard users will not see which button is focused, risking accidental activation on Enter.",
+      "recommendation": "Verify that Button.tsx renders a visible outline or border on :focus-visible. Inspect rendered markup for buttons' styles when focused. If missing, add a focus indicator (e.g., `outline: 2px solid currentColor; outline-offset: 2px`) to Button variant styles."
+    },
+    {
+      "id": "F6",
+      "severity": "minor",
+      "element": "eval/rendered/idle.html: both buttons; eval/rendered/confirming.html: both buttons disabled",
+      "rule": "Button disabled state must have sufficient contrast and visual differentiation",
+      "issue": "In confirming state (eval/rendered/confirming.html), both buttons have cursor: not-allowed; opacity: 0.6. The danger button has background-color: rgb(185, 28, 28) with opacity 0.6, resulting in an effective color of approximately rgb(220, 142, 142). Text color is rgb(255, 255, 255). The contrast ratio is approximately 3.5:1, which fails WCAG AA standard (4.5:1 for normal text). The secondary button has similar issues.",
+      "recommendation": "Either increase opacity during disabled state, adjust the disabled button color to maintain ≥4.5:1 contrast, or use a different visual indicator (e.g., striped pattern, icon). Verify with axe-core that disabled buttons meet WCAG AA contrast in all states."
+    },
+    {
+      "id": "F7",
+      "severity": "minor",
+      "element": "ConfirmDialog.tsx, line 23–28: inline styles for title; line 29–35: inline styles for description",
+      "rule": "Design token usage: no raw colour/spacing/typography outside tokens.ts",
+      "issue": "Title and description paragraphs use inline styles with raw `font.body`, `font.sizeLg`, `font.sizeMd`, `font.weightBold`, `color.textPrimary`, `color.textSecondary`, `space.sm`, `space.md`. These are imported from tokens.ts (ConfirmDialog.tsx line 2), so the values themselves are correct. However, the styles are repeated across multiple elements (title, description, alert, status, buttons all receive similar font/color inline styles). This creates maintenance burden if tokens change.",
+      "recommendation": "Minor: document that this is acceptable per the contract (tokens are the source of truth). No code change required. If a future refactor extracts shared style objects, that is a polish opportunity, not a blocker."
+    },
+    {
+      "id": "F8",
+      "severity": "minor",
+      "element": "ConfirmDialog.tsx, line 55–62: error alert div",
+      "rule": "Error alert colour must have sufficient contrast against background",
+      "issue": "Error alert has color: rgb(185, 28, 28) (danger text) and backgroundColor: rgb(254, 242, 242) (dangerSurface background). Contrast ratio is approximately 6.8:1, which passes WCAG AA. Border is 1px solid rgb(254, 202, 202), which has poor contrast against both the alert background and surrounding surface. This is acceptable per WCAG (non-text, decorative border), but may reduce visual prominence for low-vision users.",
+      "recommendation": "Minor: acceptable as-is. If accessibility audit flags the border, consider increasing its opacity or using a darker shade (e.g., rgb(252, 165, 165)) to improve visual separation."
+    },
+    {
+      "id": "F9",
+      "severity": "blocker",
+      "element": "ConfirmDialog.tsx, line 60–64: Modal open/close behaviour; Modal.tsx, line 24–29: focus restore",
+      "rule": "Focus must return to trigger element after dialog closes",
+      "issue": "Modal.tsx line 28 restores focus via restoreRef.current?.focus?.() in the cleanup effect. This assumes the trigger element is still in the DOM and focusable. ConfirmDialog.tsx does not export a ref for the trigger button (the button that opens the dialog is managed by the caller). If the caller unmounts the trigger button before ConfirmDialog closes (e.g., after a successful delete closes the dialog and the parent removes the button), restoreRef.current will reference a detached element and focus will be lost.",
+      "recommendation": "This is a contract issue between ConfirmDialog and its consumer. Document in ConfirmDialog.tsx JSDoc that the caller must ensure the trigger element remains in the DOM until after onDeleted() completes and the dialog is fully closed. Alternatively, provide a fallback focus target (e.g., document.body or a specified container) in Modal.tsx."
+    },
+    {
+      "id": "F10",
+      "severity": "minor",
+      "element": "ConfirmDialog.tsx, line 42–44: state management",
+      "rule": "Error state must be cleared on user action to prevent stale announcements",
+      "issue": "Line 42 (dismiss): setFailed(false) is called, clearing the error. Line 46 (confirm): setFailed(false) is called, clearing prior errors before attempting retry. This is correct. However, if the user opens and closes the dialog without interacting (e.g., Escape closes before any action), the error state from a *previous* invocation may persist if ConfirmDialog is reused. The contract does not specify whether ConfirmDialog resets internal state on close.",
+      "recommendation": "Minor: document or verify that the parent component resets failed state if ConfirmDialog is reused across multiple delete attempts. Alternatively, add a useEffect that resets failed/busy to false when open transitions from true to false."
+    }
+  ],
+  "not_evaluated": [
+    "Actual screen reader announcements: NVDA, JAWS, VoiceOver behaviour on idle/busy/error states (would require screen reader testing harness)",
+    "Button.tsx focus-visible styles: the rendered markup does not include :focus-visible pseudo-class output; Button component source not provided in full",
+    "Mutation testing results: no mutation report provided; cannot verify that tests would catch removal of role='alert' or aria-modal",
+    "Full axe-core scan output: only evaluated rendered HTML, not automated accessibility checker results",
+    "Test coverage for keyboard contract: test file not provided; cannot verify test-to-criterion mapping",
+    "Colour token definitions in src/design-system/tokens.ts: exact RGB/hex values for color.danger, color.dangerSurface, color.dangerBorder not provided; contrast calculated from rendered HTML only",
+    "Parent component integration: how ConfirmDialog is invoked, whether trigger button remains in DOM after success, error boundary behaviour",
+    "Mobile/touch keyboard (soft keyboard) behaviour: Escape key may not be available on some devices"
+  ],
+  "announcement_strings": {
+    "idle": "dialog, Delete \"Paris photos\"?, This will permanently delete this collection and remove its photo assignments. This action can't be undone. Cancel, Delete collection. [focus is on Cancel button]",
+    "confirming": "Deleting collection… [status announced passively; buttons disabled; Escape inert; no focus movement]",
+    "error": "The collection couldn't be deleted. Check your connection and try again. [alert announced immediately on appearance; focus remains or returns to Delete button for retry; buttons enabled; Escape closes]"
+  }
+}

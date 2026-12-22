@@ -1,0 +1,58 @@
+{
+  "verdicts": [
+    {
+      "id": "F1",
+      "verdict": "resolved",
+      "note": "Cancel button pinned first in DOM order (line 73–76 button container); invariant enforced by AC6 test asserting focus lands on Cancel by accessible name. autoFocus regression documented and reverted. Design-system change (initialFocusRef) recorded as recommendation, not blocker."
+    },
+    {
+      "id": "F2",
+      "verdict": "resolved",
+      "note": "role='alert' present on error div (line 55–62); APG-compliant announcement-on-insertion mechanism confirmed in rendered error.html. Actual screen reader audio beyond scope of source review."
+    },
+    {
+      "id": "F3",
+      "verdict": "resolved",
+      "note": "Design decision documented in code comment (line 60–62): role='status' announces 'Deleting…' via polite live region; aria-describedby intentionally omits busy state to avoid re-announcement duplication. Contract clear."
+    },
+    {
+      "id": "F4",
+      "verdict": "acknowledged",
+      "note": "Escape-inert-during-busy (dismissable={!busy}, line 56) confirmed; role='status' text 'Deleting collection…' provides in-flight signal. Escape hint ('Press Escape to close') not in spec scope R4; recorded as open question for human reviewer."
+    },
+    {
+      "id": "F5",
+      "verdict": "acknowledged",
+      "note": "Browser default focus ring present (no style suppression in rendered markup); styled :focus-visible not found in Button component. Design-system change S4 recorded as PR recommendation; not a blocker for ConfirmDialog."
+    },
+    {
+      "id": "F6",
+      "verdict": "resolved",
+      "note": "Disabled-control contrast ~3.5:1 exempt under WCAG 1.4.3 inactive components. No change required or made."
+    },
+    {
+      "id": "F7",
+      "verdict": "resolved",
+      "note": "All colour, space, font values sourced from tokens (line 2 imports). Repetition is polish opportunity; contract-compliant. No code change required."
+    },
+    {
+      "id": "F8",
+      "verdict": "resolved",
+      "note": "Alert border is decorative non-text; WCAG non-text contrast rule does not apply to meaningful indicators only. Acceptable as-is."
+    },
+    {
+      "id": "F9",
+      "verdict": "resolved",
+      "note": "Caller contract documented in onDeleted JSDoc (line 15–18): 'trigger must stay in DOM until dialog fully closes; if deleted row unmounts, caller must move focus deliberately (e.g. to list heading).' Real issue mitigated by explicit documentation. Modal-level fallback (design-system S4) recorded as PR recommendation."
+    },
+    {
+      "id": "F10",
+      "verdict": "resolved",
+      "note": "useEffect (line 24–28) resets busy/failed on open→true transition; placement documented (line 20–23) to avoid regression of focus restore. Edge case fixed: dialog closed mid-flight will not reopen stuck."
+    }
+  ],
+  "new_findings": [],
+  "escalate_to_human": [
+    "F4: Escape-inert feedback. Code resolves the technical contract (dismissable={!busy}), but no user-facing affordance (tooltip, aria-label, or status update) indicates Escape is inert during busy state. Human judgment: is role='status' text sufficient, or should Escape feedback be added?"
+  ]
+}
