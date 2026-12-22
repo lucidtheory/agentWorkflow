@@ -17,6 +17,8 @@ export interface ConfirmDialogProps {
   onDeleted?: () => void;
 }
 
+/** Accessible confirmation dialog for irreversible actions (spec:
+ *  docs/spec-delete-confirm.md). Composes Modal + Button + tokens. */
 export function ConfirmDialog({
   open,
   collectionName,
@@ -131,10 +133,23 @@ export function ConfirmDialog({
           focused. Guarded by the AC6 focus test; explicit initialFocusRef
           would need forwardRef on Button (design-system change). */}
       <div style={{ display: "flex", justifyContent: "flex-end", gap: space.sm }}>
-        <Button variant="secondary" onClick={dismiss} disabled={busy}>
+        {/* E1: aria-disabled (not disabled) keeps both controls in the focus
+            trap during busy — with real `disabled`, no focusable element
+            remains inside the dialog and Tab escapes to the page. */}
+        <Button
+          variant="secondary"
+          onClick={dismiss}
+          aria-disabled={busy}
+          style={busy ? { opacity: 0.6, cursor: "not-allowed" } : undefined}
+        >
           Cancel
         </Button>
-        <Button variant="danger" onClick={confirm} disabled={busy}>
+        <Button
+          variant="danger"
+          onClick={confirm}
+          aria-disabled={busy}
+          style={busy ? { opacity: 0.6, cursor: "not-allowed" } : undefined}
+        >
           Delete collection
         </Button>
       </div>

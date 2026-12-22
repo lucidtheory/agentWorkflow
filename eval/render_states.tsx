@@ -1,4 +1,5 @@
-/** Drives ConfirmDialog through its states in jsdom and writes the rendered
+/** Run: npx vite-node eval/render_states.tsx
+ *  Drives ConfirmDialog through its states in jsdom and writes the rendered
  *  dialog markup per state to eval/rendered/*.html — input for the critic. */
 import { JSDOM } from "jsdom";
 import { writeFileSync, mkdirSync } from "node:fs";

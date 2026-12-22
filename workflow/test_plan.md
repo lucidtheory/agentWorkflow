@@ -28,7 +28,7 @@ injected promise, so transport is mockable at the prop boundary by design.
 | confirming × Escape | ✔ (assert no close) |
 | confirming × scrim click | ✔ (assert no close) |
 | confirming × activate Delete again | ✔ (assert single call) |
-| confirming × Tab | ✗ — omitted: trap logic already covered in idle; buttons are disabled so Tab has one live target — low value, noted in review |
+| confirming × Tab | ✔ — covered (R3): controls use `aria-disabled`, so the trap retains them and Tab cycles inside |
 | error × retry | ✔ |
 | error × Escape/Cancel | ✔ |
 | closed × any | n/a — unmounted |

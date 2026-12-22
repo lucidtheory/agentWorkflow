@@ -1,4 +1,5 @@
-/** Applies deliberate mutations to ConfirmDialog, runs its test file per
+/** Run: node eval/run_mutations.mjs (requires the component committed/clean enough to restore)
+ *  Applies deliberate mutations to ConfirmDialog, runs its test file per
  *  mutation, restores the file, and writes eval/mutation_report.md. */
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";

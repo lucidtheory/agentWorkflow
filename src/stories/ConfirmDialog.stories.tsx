@@ -5,7 +5,7 @@ function useAutoConfirm() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     ref.current
-      ?.querySelectorAll("button")[1]
+      ?.querySelectorAll("button")[2]
       ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   }, []);
   return ref;

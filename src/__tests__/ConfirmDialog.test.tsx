@@ -86,13 +86,14 @@ test("AC4: while confirming, Escape, scrim, and both controls are inert", async 
   await openDialog(user);
   await user.click(screen.getByRole("button", { name: "Delete collection" }));
   expect(screen.getByRole("status")).toHaveTextContent("Deleting collection");
-  expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
-  expect(screen.getByRole("button", { name: "Delete collection" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Cancel" })).toHaveAttribute("aria-disabled", "true");
+  expect(screen.getByRole("button", { name: "Delete collection" })).toHaveAttribute("aria-disabled", "true");
+  await user.click(screen.getByRole("button", { name: "Cancel" }));
   await user.keyboard("{Escape}");
   const scrim = screen.getByRole("dialog").parentElement!;
   fireEvent.mouseDown(scrim);
-  expect(onCancel).not.toHaveBeenCalled();
   expect(screen.getByRole("dialog")).toBeInTheDocument();
+  expect(onCancel).not.toHaveBeenCalled();
   d.resolve();
 });
 
@@ -146,6 +147,40 @@ test("AC6/AC7: success path closes the dialog and calls onDeleted", async () => 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
   );
   expect(onDeleted).toHaveBeenCalledTimes(1);
+});
+
+test("AC4/R3: Tab during confirming stays inside the dialog", async () => {
+  const d = deferred();
+  const user = userEvent.setup();
+  render(<Harness onConfirm={() => d.promise} />);
+  await openDialog(user);
+  await user.click(screen.getByRole("button", { name: "Delete collection" }));
+  const cancel = screen.getByRole("button", { name: "Cancel" });
+  const del = screen.getByRole("button", { name: "Delete collection" });
+  await user.tab();
+  expect([cancel, del]).toContain(document.activeElement);
+  await user.tab();
+  expect([cancel, del]).toContain(document.activeElement);
+  await user.tab();
+  expect([cancel, del]).toContain(document.activeElement);
+  d.resolve();
+});
+
+test("R8/F10: after an error and close, reopening shows a clean idle state", async () => {
+  const d = deferred();
+  const user = userEvent.setup();
+  render(<Harness onConfirm={() => d.promise} />);
+  await openDialog(user);
+  await user.click(screen.getByRole("button", { name: "Delete collection" }));
+  d.reject(new Error("network"));
+  await screen.findByRole("alert");
+  await user.keyboard("{Escape}");
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  await openDialog(user);
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Cancel" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Delete collection" })).toBeEnabled();
 });
 
 test("DoD: axe reports zero violations in idle, confirming, and error states", async () => {
