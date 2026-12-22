@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "id": "msg_011CiG1zWUiQ1ywywNw8GjYo",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "text",
+      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"F1\",\n      \"verdict\": \"resolved\",\n      \"note\": \"Cancel button pinned first in DOM order (line 73–76 button container); invariant enforced by AC6 test asserting focus lands on Cancel by accessible name. autoFocus regression documented and reverted. Design-system change (initialFocusRef) recorded as recommendation, not blocker.\"\n    },\n    {\n      \"id\": \"F2\",\n      \"verdict\": \"resolved\",\n      \"note\": \"role='alert' present on error div (line 55–62); APG-compliant announcement-on-insertion mechanism confirmed in rendered error.html. Actual screen reader audio beyond scope of source review.\"\n    },\n    {\n      \"id\": \"F3\",\n      \"verdict\": \"resolved\",\n      \"note\": \"Design decision documented in code comment (line 60–62): role='status' announces 'Deleting…' via polite live region; aria-describedby intentionally omits busy state to avoid re-announcement duplication. Contract clear.\"\n    },\n    {\n      \"id\": \"F4\",\n      \"verdict\": \"acknowledged\",\n      \"note\": \"Escape-inert-during-busy (dismissable={!busy}, line 56) confirmed; role='status' text 'Deleting collection…' provides in-flight signal. Escape hint ('Press Escape to close') not in spec scope R4; recorded as open question for human reviewer.\"\n    },\n    {\n      \"id\": \"F5\",\n      \"verdict\": \"acknowledged\",\n      \"note\": \"Browser default focus ring present (no style suppression in rendered markup); styled :focus-visible not found in Button component. Design-system change S4 recorded as PR recommendation; not a blocker for ConfirmDialog.\"\n    },\n    {\n      \"id\": \"F6\",\n      \"verdict\": \"resolved\",\n      \"note\": \"Disabled-control contrast ~3.5:1 exempt under WCAG 1.4.3 inactive components. No change required or made.\"\n    },\n    {\n      \"id\": \"F7\",\n      \"verdict\": \"resolved\",\n      \"note\": \"All colour, space, font values sourced from tokens (line 2 imports). Repetition is polish opportunity; contract-compliant. No code change required.\"\n    },\n    {\n      \"id\": \"F8\",\n      \"verdict\": \"resolved\",\n      \"note\": \"Alert border is decorative non-text; WCAG non-text contrast rule does not apply to meaningful indicators only. Acceptable as-is.\"\n    },\n    {\n      \"id\": \"F9\",\n      \"verdict\": \"resolved\",\n      \"note\": \"Caller contract documented in onDeleted JSDoc (line 15–18): 'trigger must stay in DOM until dialog fully closes; if deleted row unmounts, caller must move focus deliberately (e.g. to list heading).' Real issue mitigated by explicit documentation. Modal-level fallback (design-system S4) recorded as PR recommendation.\"\n    },\n    {\n      \"id\": \"F10\",\n      \"verdict\": \"resolved\",\n      \"note\": \"useEffect (line 24–28) resets busy/failed on open→true transition; placement documented (line 20–23) to avoid regression of focus restore. Edge case fixed: dialog closed mid-flight will not reopen stuck.\"\n    }\n  ],\n  \"new_findings\": [],\n  \"escalate_to_human\": [\n    \"F4: Escape-inert feedback. Code resolves the technical contract (dismissable={!busy}), but no user-facing affordance (tooltip, aria-label, or status update) indicates Escape is inert during busy state. Human judgment: is role='status' text sufficient, or should Escape feedback be added?\"\n  ]\n}\n```"
+    }
+  ],
+  "container": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {
+    "input_tokens": 7396,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 908,
+    "service_tier": "standard",
+    "inference_geo": "not_available",
+    "speed": "standard"
+  },
+  "diagnostics": null
+}
+
+
+=== STDERR ===

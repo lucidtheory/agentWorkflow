@@ -1,0 +1,80 @@
+{
+  "idle": {
+    "violations": [],
+    "pass_rule_ids": [
+      "aria-allowed-attr",
+      "aria-allowed-role",
+      "aria-conditional-attr",
+      "aria-deprecated-role",
+      "aria-dialog-name",
+      "aria-hidden-body",
+      "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-roles",
+      "aria-valid-attr-value",
+      "aria-valid-attr",
+      "avoid-inline-spacing",
+      "button-name",
+      "duplicate-id-aria",
+      "empty-heading",
+      "heading-order",
+      "nested-interactive",
+      "region"
+    ],
+    "incomplete_rule_ids": [
+      "color-contrast"
+    ]
+  },
+  "confirming": {
+    "violations": [],
+    "pass_rule_ids": [
+      "aria-allowed-attr",
+      "aria-allowed-role",
+      "aria-conditional-attr",
+      "aria-deprecated-role",
+      "aria-dialog-name",
+      "aria-hidden-body",
+      "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-roles",
+      "aria-valid-attr-value",
+      "aria-valid-attr",
+      "avoid-inline-spacing",
+      "button-name",
+      "duplicate-id-aria",
+      "empty-heading",
+      "heading-order",
+      "nested-interactive",
+      "region"
+    ],
+    "incomplete_rule_ids": [
+      "color-contrast"
+    ]
+  },
+  "error": {
+    "violations": [],
+    "pass_rule_ids": [
+      "aria-allowed-attr",
+      "aria-allowed-role",
+      "aria-conditional-attr",
+      "aria-deprecated-role",
+      "aria-dialog-name",
+      "aria-hidden-body",
+      "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-roles",
+      "aria-valid-attr-value",
+      "aria-valid-attr",
+      "avoid-inline-spacing",
+      "button-name",
+      "duplicate-id-aria",
+      "empty-heading",
+      "heading-order",
+      "nested-interactive",
+      "region"
+    ],
+    "incomplete_rule_ids": [
+      "color-contrast"
+    ]
+  }
+}

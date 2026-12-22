@@ -1,0 +1,24 @@
+stderr | src/__tests__/ConfirmDialog.test.tsx > DoD: axe reports zero violations in idle, confirming, and error states
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/esdras/Desktop/Projects/agentWorkflow/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/esdras/Desktop/Projects/agentWorkflow/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/esdras/Desktop/Projects/agentWorkflow/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at /Users/esdras/Desktop/Projects/agentWorkflow/node_modules/axe-core/axe.js:21334:49
+    at Object.get (/Users/esdras/Desktop/Projects/agentWorkflow/node_modules/axe-core/axe.js:15329:23)
+    at _isIconLigature (/Users/esdras/Desktop/Projects/agentWorkflow/node_modules/axe-core/axe.js:21333:41)
+    at /Users/esdras/Desktop/Projects/agentWorkflow/node_modules/axe-core/axe.js:33295:54
+    at Array.some (<anonymous>)
+    at hasRealTextChildren (/Users/esdras/Desktop/Projects/agentWorkflow/node_modules/axe-core/axe.js:33294:35)
+    at Rule.colorContrastMatches [as matches] (/Users/esdras/Desktop/Projects/agentWorkflow/node_modules/axe-core/axe.js:33256:12) [90mundefined[39m
+
+ ✓ src/__tests__/ConfirmDialog.test.tsx (10 tests) 370ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  23:07:08
+   Duration  965ms (transform 49ms, setup 77ms, collect 236ms, tests 432ms, environment 499ms, prepare 66ms)
+
+
+> agentworkflow@0.1.0 typecheck
+> tsc --noEmit
+

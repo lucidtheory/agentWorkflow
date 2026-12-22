@@ -30,3 +30,18 @@ test("modal opens with dialog role, focuses initialFocusRef, Escape closes and r
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(trigger).toHaveFocus();
 });
+
+test("modal trap skips disabled controls (E1 regression)", async () => {
+  const user = userEvent.setup();
+  render(
+    <Modal open onClose={() => {}} labelledBy="t">
+      <h2 id="t">Title</h2>
+      <button disabled>Disabled</button>
+      <button>Only enabled</button>
+    </Modal>,
+  );
+  const enabled = screen.getByRole("button", { name: "Only enabled" });
+  expect(enabled).toHaveFocus();
+  await user.tab();
+  expect(enabled).toHaveFocus();
+});
