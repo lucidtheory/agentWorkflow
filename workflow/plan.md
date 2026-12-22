@@ -25,7 +25,7 @@ export interface ConfirmDialogProps {
 | State | Trigger | Visual | Dismissal |
 |---|---|---|---|
 | idle | open=true | title, warning, Cancel + Delete | Escape/scrim/Cancel → onCancel |
-| confirming | Delete activated | role=status "Deleting…", both buttons disabled | NONE (spec R4) |
+| confirming (**loading** — the only async state) | Delete activated | role=status "Deleting…", both buttons inert | NONE (spec R4) |
 | error | onConfirm rejected | role=alert message, buttons re-enabled | Escape/scrim/Cancel → onCancel; Delete retries |
 | closed | resolve / cancel | unmounted; focus returns to trigger | — |
 
@@ -54,6 +54,14 @@ No "empty/partial/offline" states apply — dialog has no data-loading path (spe
 
 ## Expected diff size
 ~350 lines code+tests+stories. Under the 400 budget.
+
+## Post-implementation amendment (approved via E1, 2026-12-27)
+
+During self-review, the busy state switched from `disabled` to `aria-disabled`
+on both buttons: real `disabled` left zero focusable controls inside the
+dialog, so Tab escaped to the page mid-delete. `aria-disabled` keeps controls
+in the focus trap while activation stays guarded in `confirm()`/`dismiss()`.
+Everything else in this plan was implemented as written.
 
 ## Approval
 - [x] Approved by Esdras — 2026-12-27, in session ("good enough for first pass"). Applies to plan.md + test_plan.md.
